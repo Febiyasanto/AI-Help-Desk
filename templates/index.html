@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaDesk | AI Help Desk</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon">✦</span><div>NovaDesk<small>AI SUPPORT CENTER</small></div></div>
+  <p class="nav-label">WORKSPACE</p>
+  <a class="nav active" href="#dashboard">▦ &nbsp; Dashboard</a>
+  <a class="nav" href="#tickets">▤ &nbsp; Support Tickets</a>
+  <a class="nav" href="#assistant">✧ &nbsp; AI Assistant</a>
+  <div class="sidebar-bottom"><div class="online-dot"></div> Support system online</div>
+</aside>
+
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">CUSTOMER SUPPORT</span><h1>Help Desk Dashboard</h1></div><div class="profile"><div class="avatar">F</div><div>Administrator<small>Support team</small></div></div></header>
+
+<section id="dashboard">
+<div class="welcome"><div><span class="eyebrow light">WELCOME BACK</span><h2>Your support overview</h2><p>Manage customer requests and provide faster support.</p></div><button class="primary" onclick="openTicket()">＋ Create ticket</button></div>
+<div class="stats">
+<div class="stat"><span>Total tickets</span><strong id="total">{{ stats.total }}</strong><small>All customer requests</small></div>
+<div class="stat"><span>Open tickets</span><strong id="open">{{ stats.open }}</strong><small>Awaiting attention</small></div>
+<div class="stat"><span>In progress</span><strong id="progress">{{ stats.progress }}</strong><small>Being handled</small></div>
+<div class="stat"><span>Resolved</span><strong id="resolved">{{ stats.resolved }}</strong><small>Successfully completed</small></div>
+</div>
+</section>
+
+<section class="content-grid">
+<div class="panel tickets-panel" id="tickets">
+<div class="panel-heading"><div><h3>Recent support tickets</h3><p>Track and manage customer requests</p></div><button class="outline" onclick="openTicket()">＋ New ticket</button></div>
+<div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Customer</th><th>Subject</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="ticketRows">
+{% for t in tickets %}
+<tr><td>#{{ t.id }}</td><td>{{ t.name }}</td><td>{{ t.subject }}</td><td><span class="priority {{ t.priority|lower }}">{{ t.priority }}</span></td><td><span class="status {{ t.status|lower|replace(' ','-') }}">{{ t.status }}</span></td><td><select onchange="updateStatus({{t.id}},this.value)"><option disabled selected>Update</option><option>Open</option><option>In Progress</option><option>Resolved</option></select></td></tr>
+{% else %}
+<tr><td colspan="6" class="empty">No tickets yet. Create your first support ticket.</td></tr>
+{% endfor %}
+</tbody></table></div>
+</div>
+
+<div class="panel chat-panel" id="assistant">
+<div class="panel-heading"><div><h3>✦ Nova AI Assistant</h3><p><span class="online-dot"></span> Available now</p></div><span class="bot-tag">LOCAL BOT</span></div>
+<div class="chat-messages" id="chatMessages"><div class="bubble bot">Hi there! I'm NovaDesk, your support assistant. Ask me about account access, billing, or technical issues.</div></div>
+<form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Type your question..." autocomplete="off" required><button aria-label="Send">➤</button></form>
+<p class="chat-note">Automated support assistant · Local response mode</p>
+</div>
+</section>
+<footer>NovaDesk · AI-powered customer support management · Built with Flask and SQLite</footer>
+</main>
+
+<div class="modal" id="ticketModal">
+<div class="modal-card"><button class="close" onclick="closeTicket()">×</button><span class="eyebrow">CUSTOMER REQUEST</span><h2>Create support ticket</h2><p class="muted">Tell us what you need help with.</p>
+<form id="ticketForm">
+<label>Full name</label><input name="name" required placeholder="Your name">
+<label>Email address</label><input name="email" type="email" required placeholder="you@example.com">
+<label>Subject</label><input name="subject" required placeholder="What do you need help with?">
+<label>Issue description</label><textarea name="message" required rows="4" placeholder="Describe your issue..."></textarea>
+<label>Priority</label><select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+<button class="primary full">Submit ticket</button>
+</form></div></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
